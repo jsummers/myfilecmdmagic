@@ -1,7 +1,6 @@
-
 # "file command" rules - EXE-based formats
 #
-# By Jason Summers, 2024 - Not copyrighted
+# By Jason Summers, 2024-2026 - Not copyrighted, unless noted.
 
 0       string      ZM
 >4      uleshort    >0    EXE executable (ZM signature)
@@ -728,15 +727,15 @@
 
 >>2        string   \x1e\x00\x14\x00
 >>>8844    string   PKSFX
->>>>9758   ubyte    0x1a    \b, PKARC self-extracting archive (v3.5)
+>>>>9758   ubyte    0x1a    \b, ARC self-extracting archive (PKARC v3.5)
 
 >>2        string   \x68\x01\x1a\x00
 >>>9696    string   PKSFX
->>>>13160  ubyte    0x1a    \b, PKARC self-extracting archive (v3.6)
+>>>>13160  ubyte    0x1a    \b, ARC self-extracting archive (PKARC v3.6)
 
 >>2        string   \x52\x01\x1a\x00
 >>>9680    string   PKSFX
->>>>13138  ubyte    0x1a    \b, PKPAK self-extracting archive (v3.61)
+>>>>13138  ubyte    0x1a    \b, ARC self-extracting archive (PKPAK v3.61)
 
 0       name    exe_ne_arc_sfx
 

@@ -1,7 +1,6 @@
-
 # "file command" rules for some DOS COM-based formats.
 #
-# By Jason Summers, 2024 - Not copyrighted
+# By Jason Summers, 2024-2026 - Not copyrighted, unless noted.
 
 # ----------
 
@@ -745,6 +744,28 @@
 >0      byte      x   \b, OPTIKS COM image
 >316    string    \xbb\x00\x10\xb4  (v2.11-2.15)
 >316    string    \x8d\x1e\x70\x17  (v2.16-3.01)
+
+# ----------
+# PKARC/PKFIND self-extracting installer
+# The format of PKX34A20.COM, for example.
+# Sort of a homemade quasi-format, I think. Difficult to identify.
+
+0         string    \xfa\xb8
+>4        string    \x05\x10\x00\xb1
+
+>>224     string    \xe2\x52\x85\xc9
+>>>0      use       pkcomsfx_part2
+
+>>224     string    \x10\xbb\x85\xc9
+>>>0      use       pkcomsfx_part2
+
+>>224     string    \x04\x89\x1e\x88
+>>>867    string    \x55\x8b\xec\x8b
+>>>>0     use       pkcomsfx_part2
+
+0         name      pkcomsfx_part2
+>0        use       id_as_dos_com
+>0        byte      x   \b, ARC self-extracting archive (PKARC installer)
 
 # ----------
 
