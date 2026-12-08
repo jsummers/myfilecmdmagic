@@ -1,8 +1,7 @@
-
 # "file command" rules
 # PKZIP (ZIP2EXE) self-extracting ZIP formats that don't use PKLITE
 #
-# By Jason Summers, 2024 - Not copyrighted
+# By Jason Summers, 2024-2026 - Not copyrighted, unless noted.
 
 # ---------- Mini (Jr.) format
 
@@ -53,17 +52,22 @@
 >>9854   string   \xbf\x6b\x03\x8b\x36\x02\x00\x2b\xf7
 >>>0     byte      x     \b, ZIP2EXE from PKZIP v1.01-1.02
 
-# ---------- Standard format, v1.10
+# ---------- Unnamed PKWARE "1989" executable compression
+# ---------- PKSFX standard format, v1.10
 
-# TODO: The 1.10 (standard format) rules aren't great.
-# I haven't been able to decipher the files very well.
+# PKSFX 1.10 uses a little-known compressed EXE format,
+# also used by PUTAV.EXE.
 
->2       string    \xef\x01\x19\x00\x00\x00\x06\x00
->>96     string    \xfc\x2e\x8c\x0e\x6f\x04\xa1\x02\x00\x8c\xcb
->>>987   string    \xe1\x2d
->>>>0    byte      x     \b, ZIP2EXE from PKZIP v1.10
+0               name      exe_pkware1989
 
->2       string    \xf5\x00\x18\x00\x00\x00\x06\x00
->>96     string    \xfc\x2e\x8c\x0e\x6f\x04\xa1\x02\x00\x8c\xcb
->>>987   string    \xed\x2a
->>>>0    byte      x     \b, ZIP2EXE from PKZIP v1.10-Export
+>20             ubelong   0x0001f0ff
+>>(8.s*16)      string    \xfc\x2e\x8c\x0e\x6f\x04\xa1\x02\x00\x8c\xcb\x81
+>>>0            byte      x   \b, PKWARE "1989" compressed EXE
+
+>>>2      string    \xef\x01\x19\x00\x00\x00\x06\x00
+>>>>987   string    \xe1\x2d
+>>>>>0    byte      x   \b, ZIP2EXE from PKZIP v1.10
+
+>>>2      string    \xf5\x00\x18\x00\x00\x00\x06\x00
+>>>>987   string    \xed\x2a
+>>>>>0    byte      x   \b, ZIP2EXE from PKZIP v1.10-Export

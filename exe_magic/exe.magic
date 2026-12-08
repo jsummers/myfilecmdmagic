@@ -131,6 +131,7 @@
 >0      use         exe_rncpropack
 >0      use         exe_larc_sfx
 >0      use         exe_spacemaker
+>0      use         exe_pkware1989
 >0      use         exe_pack_turbopower
 >0      use         exe_scrnch
 >0      use         exe_scre2b
